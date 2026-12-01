@@ -1,0 +1,27 @@
+{
+  "name": "ai-reels-generate-marketplace",
+  "owner": {
+    "name": "AI Reels",
+    "email": "hello@aireels.co"
+  },
+  "metadata": {
+    "description": "AI Reels Generate for Claude: AI images (Nano Banana) and AI video clips (Veo) on your AI Reels account.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "ai-reels-generate",
+      "source": "./plugins/ai-reels-generate",
+      "description": "Generate AI images with Nano Banana and 8-second AI video clips with sound with Veo, right in Claude, on your AI Reels account and credits. Images can go straight into an AI Reels project, ready for a reel. Every price is shown before anything is spent, and a failed generation gives its credits back. After adding, sign in under Connectors (claude.ai, Desktop) or /mcp (Claude Code).",
+      "version": "0.1.0",
+      "author": {
+        "name": "AI Reels"
+      },
+      "homepage": "https://aireels.co/connect#generate",
+      "repository": "https://github.com/ai-reels/ai-reels-generate",
+      "license": "Apache-2.0",
+      "keywords": ["ai-image", "ai-video", "veo", "nano-banana", "text-to-image", "text-to-video", "image-to-video"],
+      "category": "creative"
+    }
+  ]
+}

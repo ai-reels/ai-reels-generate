@@ -1,0 +1,69 @@
+---
+name: ai-reels-generate
+description: Generate AI images (Nano Banana) and 8-second AI video clips with sound (Veo) with the AI Reels Generate connector - text-to-image, image edits from reference photos, text-to-video and image-to-video. Use when the user asks for an AI image, an AI video clip, a product shot or a first frame for a video. Not for reels made from the user's own photos or clips cut from a long video (use the ai-reels plugin).
+---
+
+# AI Reels Generate
+
+Tools from the `ai-reels-generate` connector: `list_models`, `generate_image`, `get_image`,
+`generate_video`, `get_video`, `get_balance`. If they're missing, see *Connect* below.
+
+## Always show the price first
+
+Generation spends the user's AI Reels credits (a video costs much more than an image).
+
+1. `list_models` once per conversation: models, credits per result, aspect ratios, video styles
+   and the balance.
+2. Call `generate_image` or `generate_video` with `dry_run: true`, then tell the user the model,
+   the price in credits and their balance. Ask before spending.
+3. On their OK, make the real call with an `idempotency_key` (any short unique string, e.g.
+   `bike-hero-1`). If the call times out or you're unsure it went through, repeat it with the
+   **same** key: it returns the same result and doesn't charge again. Use a new key for each new
+   image or video.
+
+Several images or videos: price them all together and ask once.
+
+## Images
+
+- Default model: Nano Banana 2 (fast, good for most images). Nano Banana Pro for the best quality
+  and text inside the image.
+- Aspect ratio: `9:16` for Reels/TikTok/Shorts (default), `4:5` for feed posts, `1:1`, `16:9`.
+- Write the prompt as a scene: subject, setting, light, camera/lens, style, and any text in quotes.
+- Reference photos (up to 3) keep a real product, person or style: `project_id` plus
+  `reference_photos` (photo numbers from the ai-reels connector's `list_assets`), or
+  `reference_image_ids` (`img_…` ids of earlier results). Say in the prompt how to use them
+  ("this bottle on a beach at sunset").
+- With `project_id` the finished image is also added to that project as its next photo, ready for
+  a reel with the ai-reels plugin.
+- `get_image` after about 15 seconds; repeat while it says `generating`. When `done` it shows the
+  image and a download link (valid 7 days).
+
+## Videos
+
+- Veo 3.1 (best) or Veo 3.1 Fast (cheaper); every clip is 8 seconds with sound, `9:16` (default)
+  or `16:9`, and a `style` from `list_models`.
+- Prompt one continuous shot: subject, action, camera movement, setting, light, sound or a short
+  line of dialogue in quotes. No cuts, on-screen text or logos.
+- Image-to-video: one first frame, `project_id` + `reference_photo`, or `reference_image_id`. A
+  good path is to make the frame with `generate_image`, show it, then animate it.
+- `get_video` after about a minute; repeat every 30–60 seconds while it says `generating`. When
+  `done`: MP4 link (valid 7 days) and a thumbnail.
+
+## Failures and refusals
+
+- `failed`: the credits are already back. Reword the prompt (models refuse real public figures,
+  logos of other brands, violence and similar) and offer to try again with a new key.
+- "Not enough credits": give the price, the balance and the top-up link from the error
+  (https://aireels.co/credits). Don't retry until the user has added credits.
+- A photo or id "not found": check `list_assets` in the ai-reels connector or the id you used.
+
+## Connect
+
+- **Claude Code:** this plugin adds the connector; run `/mcp`, pick `ai-reels-generate`,
+  *Authenticate*. Without the plugin:
+  `claude mcp add --transport http ai-reels-generate https://aireels.co/mcp/gen`.
+- **claude.ai / Claude Desktop:** *Settings → Connectors → Add custom connector*, name
+  *AI Reels Generate*, URL `https://aireels.co/mcp/gen`, then *Connect*.
+
+Sign in with the same AI Reels account as the ai-reels connector; both share credits and projects.
+Guide: https://aireels.co/connect#generate

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "ai-reels-generate": { "type": "http", "url": "https://aireels.co/mcp/gen" }
+  }
+}
