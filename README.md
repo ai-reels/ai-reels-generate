@@ -32,7 +32,7 @@ Claude Desktop open *Settings → Connectors* and click *Connect* next to AI Ree
 2. Download the skill ZIP from the [latest release](https://github.com/ai-reels/ai-reels-generate/releases/latest)
    and upload it in *Settings → Capabilities → Skills*.
 
-Step-by-step guide: https://aireels.co/connect#generate
+Step-by-step guide: https://aireels.co/connect/generate
 
 ## Development
 

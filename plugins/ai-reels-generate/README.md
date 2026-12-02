@@ -15,4 +15,4 @@ separate `ai-reels` plugin; the two share one account, credits and projects.
 
 Or: `claude plugin marketplace add ai-reels/ai-reels-generate`, then
 `claude plugin install ai-reels-generate@ai-reels-generate-marketplace`. Sign in with `/mcp` →
-`ai-reels-generate`. Guide: https://aireels.co/connect#generate
+`ai-reels-generate`. Guide: https://aireels.co/connect/generate

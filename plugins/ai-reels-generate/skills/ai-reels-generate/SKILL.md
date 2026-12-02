@@ -66,4 +66,4 @@ Several images or videos: price them all together and ask once.
   *AI Reels Generate*, URL `https://aireels.co/mcp/gen`, then *Connect*.
 
 Sign in with the same AI Reels account as the ai-reels connector; both share credits and projects.
-Guide: https://aireels.co/connect#generate
+Guide: https://aireels.co/connect/generate
