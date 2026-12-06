@@ -1,6 +1,6 @@
 {
   "name": "ai-reels-generate",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "AI images (Nano Banana) and AI video clips with sound (Veo) on your AI Reels account and credits.",
   "author": {
     "name": "AI Reels",
@@ -8,6 +8,7 @@
   },
   "homepage": "https://aireels.co/connect/generate",
   "repository": "https://github.com/ai-reels/ai-reels-generate",
+  "privacyPolicyUrl": "https://aireels.co/privacy",
   "license": "Apache-2.0",
   "keywords": [
     "ai-image",
