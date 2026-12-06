@@ -56,6 +56,9 @@ Several images or videos: price them all together and ask once.
 - "Not enough credits": give the price, the balance and the top-up link from the error
   (https://aireels.co/credits). Don't retry until the user has added credits.
 - A photo or id "not found": check `list_assets` in the ai-reels connector or the id you used.
+- A prompt that keeps failing or gives a poor result the user wants to report: `submit_feedback`
+  with the prompt, the `img_`/`vid_` id and what went wrong in their words. Show them the report
+  and send it only after they agree; nothing else from the conversation goes in it.
 
 ## Connect
 
