@@ -19,21 +19,35 @@ clips from long videos are in the `ai-reels` plugin
 
 ## Install
 
-**Claude Code / paid Claude plans**
+The plugin brings the connector and both skills: `ai-short` (a whole Short from an idea) and
+`ai-reels-generate` (single images, clips and music).
+
+**claude.ai and Claude Desktop**
+
+1. Open *Customize → Plugins* and click *Add → Add marketplace*.
+2. Enter `ai-reels/ai-reels-generate`.
+3. Install *AI Reels Generate* and sign in with your AI Reels account.
+
+On a Team or Enterprise plan, an owner decides whether members can add plugins themselves.
+
+**Claude Code**
 
 ```bash
 claude plugin marketplace add ai-reels/ai-reels-generate
 claude plugin install ai-reels-generate@ai-reels-generate-marketplace
 ```
 
-Then sign in: in Claude Code run `/mcp`, pick `ai-reels-generate` and authenticate; in claude.ai or
-Claude Desktop open *Settings → Connectors* and click *Connect* next to AI Reels Generate.
+Start a new session, run `/mcp`, pick `ai-reels-generate` and authenticate. A plugin installed in
+Claude Code isn't added to claude.ai; one installed on claude.ai also shows up in Claude Code.
 
-**Free Claude plan**
+**Check it:** type `/` in a new chat; `ai-short` and `ai-reels-generate` are on the list.
 
-1. *Settings → Connectors → Add custom connector*, URL `https://aireels.co/mcp/gen`, then *Connect*.
-2. Download the skill ZIPs from the [latest release](https://github.com/ai-reels/ai-reels-generate/releases/latest)
-   and upload them in *Settings → Capabilities → Skills*.
+**Without the plugin**
+
+1. *Customize → Connectors → Add → Add custom connector*, URL `https://aireels.co/mcp/gen`. The
+   address gives Claude the tools, but not the skills.
+2. For the skills, download the ZIPs from the [latest release](https://github.com/ai-reels/ai-reels-generate/releases/latest)
+   and upload them in *Customize → Skills*.
 
 Step-by-step guide: https://aireels.co/connect/generate
 
@@ -44,7 +58,7 @@ node scripts/validate-skills.mjs                   # frontmatter, names, version
 claude plugin validate ./plugins/ai-reels-generate # plugin manifest
 claude plugin validate .                           # marketplace manifest
 scripts/version-sync.sh 0.1.1                      # bump the version everywhere
-scripts/build-skill-zips.sh                        # dist/*.zip for the free-plan path
+scripts/build-skill-zips.sh                        # dist/*.zip for installs without the plugin
 ```
 
 Try a local server: `claude mcp add --transport http ai-reels-generate-dev http://localhost:4000/mcp/gen`.

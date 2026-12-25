@@ -10,6 +10,11 @@ separate `ai-reels` plugin; the two share one account, credits and projects.
 
 ## Install
 
+claude.ai and Claude Desktop: *Customize → Plugins → Add → Add marketplace*, enter
+`ai-reels/ai-reels-generate`, install *AI Reels Generate* and sign in.
+
+Claude Code:
+
 ```bash
 /plugin install ai-reels-generate --marketplace ai-reels/ai-reels-generate
 ```
