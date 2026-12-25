@@ -1,12 +1,12 @@
 ---
 name: ai-reels-generate
-description: Generate AI images (Nano Banana) and 8-second AI video clips with sound (Veo) with the AI Reels Generate connector - text-to-image, image edits from reference photos, text-to-video and image-to-video. Use when the user asks for an AI image, an AI video clip, a product shot or a first frame for a video. Not for reels made from the user's own photos or clips cut from a long video (use the ai-reels plugin).
+description: Generate AI images (Nano Banana), AI video clips of 3 to 15 seconds with sound (Gemini Omni, Veo) and background music for a finished reel (Lyria) with the AI Reels Generate connector - text-to-image, image edits from reference photos, text-to-video and image-to-video. Use when the user asks for an AI image, an AI video clip, a product shot, a first frame for a video or AI music under a reel. For a whole Short or Reel made of AI shots from an idea, use the ai-short skill. Not for reels made from the user's own photos or clips cut from a long video (use the ai-reels plugin).
 ---
 
 # AI Reels Generate
 
 Tools from the `ai-reels-generate` connector: `list_models`, `generate_image`, `get_image`,
-`generate_video`, `get_video`, `get_balance`. If they're missing, see *Connect* below.
+`generate_video`, `get_video`, `add_music`, `get_music`, `get_balance`. If they're missing, see *Connect* below.
 
 ## Always show the price first
 
@@ -40,14 +40,26 @@ Several images or videos: price them all together and ask once.
 
 ## Videos
 
-- Veo 3.1 (best) or Veo 3.1 Fast (cheaper); every clip is 8 seconds with sound, `9:16` (default)
+- Gemini Omni Flash (default, cheapest), Veo 3.1 Fast or Veo 3.1 (the most expensive); every clip has sound, `9:16` (default)
   or `16:9`, and a `style` from `list_models`.
+- Length: `seconds`, 3 to 15 with Gemini Omni Flash (default 8), always 8 with Veo. The price follows the
+  length (`lengths` in `list_models`). A longer clip is still one shot, so give it enough to happen.
 - Prompt one continuous shot: subject, action, camera movement, setting, light, sound or a short
   line of dialogue in quotes. No cuts, on-screen text or logos.
 - Image-to-video: one first frame, `project_id` + `reference_photo`, or `reference_image_id`. A
   good path is to make the frame with `generate_image`, show it, then animate it.
 - `get_video` after about a minute; repeat every 30–60 seconds while it says `generating`. When
   `done`: MP4 link (valid 7 days) and a thumbnail.
+
+## Music for a reel
+
+- `add_music` puts an instrumental AI track under a finished reel: `reel_id` (`rel_…`, from the
+  ai-reels connector's `list_reels`) and a `mood` from `list_models`. Price it with `dry_run: true`
+  and ask first, like the rest.
+- It makes a new version; the original stays. Calling it on a version that already has music from
+  this tool replaces the track.
+- `get_music` after about 30 seconds; repeat until `done`, then share the MP4 link.
+- The user's own music file: `merge_media` in the ai-reels connector, with a direct link.
 
 ## Failures and refusals
 

@@ -1,8 +1,11 @@
 # AI Reels Generate for Claude
 
 - **AI images** with Nano Banana 2 and Nano Banana Pro: from a prompt and up to 3 reference photos.
-- **AI video clips** with Veo 3.1 and Veo 3.1 Fast: 8 seconds with sound, from a prompt or a first
+- **AI video clips** with Gemini Omni Flash (3 to 15 seconds), Veo 3.1 and Veo 3.1 Fast (8 seconds), with sound, from a prompt or a first
   frame.
+- **Whole Shorts from an idea**: the `ai-short` skill plans the hook and the shots, makes the frames
+  first, animates the ones you approve and, with the AI Reels connector also on, joins them with
+  captions and music.
 - Same account, credits and projects as [AI Reels](https://aireels.co): new images can go straight
   into a reel project.
 
@@ -10,7 +13,7 @@ Every price is shown in credits before anything is spent; a failed generation gi
 back.
 
 This repository is the Claude plugin: a connector to the hosted AI Reels Generate MCP server
-(`https://aireels.co/mcp/gen`) and a skill that teaches Claude to use it. Reels from your photos and
+(`https://aireels.co/mcp/gen`) and two skills that teach Claude to use it. Reels from your photos and
 clips from long videos are in the `ai-reels` plugin
 ([ai-reels/ai-reels-marketplace](https://github.com/ai-reels/ai-reels-marketplace)).
 
@@ -29,8 +32,8 @@ Claude Desktop open *Settings → Connectors* and click *Connect* next to AI Ree
 **Free Claude plan**
 
 1. *Settings → Connectors → Add custom connector*, URL `https://aireels.co/mcp/gen`, then *Connect*.
-2. Download the skill ZIP from the [latest release](https://github.com/ai-reels/ai-reels-generate/releases/latest)
-   and upload it in *Settings → Capabilities → Skills*.
+2. Download the skill ZIPs from the [latest release](https://github.com/ai-reels/ai-reels-generate/releases/latest)
+   and upload them in *Settings → Capabilities → Skills*.
 
 Step-by-step guide: https://aireels.co/connect/generate
 
