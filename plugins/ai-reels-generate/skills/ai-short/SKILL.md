@@ -1,6 +1,6 @@
 ---
 name: ai-short
-description: Make a whole vertical Short, Reel or TikTok out of AI-generated shots, from an idea to a finished MP4 - hook, shot list, matching first frames (Nano Banana), animated clips with sound (Gemini Omni, Veo), then cutting, captions and music. Use when the user wants a Short, Reel, TikTok or video ad generated from an idea, a product or a photo, or several AI clips that belong together. Not for one image or one clip (use ai-reels-generate), nor for slideshow reels of the user's own photos or clips cut from a long video (use the ai-reels plugin).
+description: Make a whole vertical Short, Reel or TikTok out of AI-generated shots, from an idea to a finished MP4 - hook, shot list, matching first frames (Nano Banana), animated clips with sound (Gemini Omni, Veo), then cutting, captions and music. Use when the user wants a Short, Reel, TikTok or video ad generated from an idea, a product or a photo, or several AI clips that belong together. For an ad with a presenter or avatar talking about a product use ugc-ad. Not for one image or one clip (use ai-reels-generate), nor for slideshow reels of the user's own photos or clips cut from a long video (use the ai-reels plugin).
 ---
 
 # A Short from an idea

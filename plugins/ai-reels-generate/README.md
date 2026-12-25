@@ -3,9 +3,9 @@
 Claude plugin for [AI Reels](https://aireels.co) Generate: AI images (Nano Banana) and AI
 video clips with sound (Gemini Omni, Veo), on your AI Reels account and credits.
 
-It adds the `ai-reels-generate` connector (`https://aireels.co/mcp/gen`) and two
-skills: `ai-reels-generate` (single images, clips and music) and `ai-short` (a whole Short from an
-idea). Reels from your own photos and clips from long videos are in the
+It adds the `ai-reels-generate` connector (`https://aireels.co/mcp/gen`) and three
+skills: `ai-reels-generate` (single images, clips and music), `ai-short` (a whole Short from an
+idea) and `ugc-ad` (a product ad with an AI presenter). Reels from your own photos and clips from long videos are in the
 separate `ai-reels` plugin; the two share one account, credits and projects.
 
 ## Install

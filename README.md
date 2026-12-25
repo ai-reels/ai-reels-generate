@@ -6,6 +6,8 @@
 - **Whole Shorts from an idea**: the `ai-short` skill plans the hook and the shots, makes the frames
   first, animates the ones you approve and, with the AI Reels connector also on, joins them with
   captions and music.
+- **Product ads with an AI presenter**: the `ugc-ad` skill casts one of ten avatars, keeps the same
+  face in every shot and lets it show and talk about your product, from shoes to a local café.
 - Same account, credits and projects as [AI Reels](https://aireels.co): new images can go straight
   into a reel project.
 
@@ -13,14 +15,14 @@ Every price is shown in credits before anything is spent; a failed generation gi
 back.
 
 This repository is the Claude plugin: a connector to the hosted AI Reels Generate MCP server
-(`https://aireels.co/mcp/gen`) and two skills that teach Claude to use it. Reels from your photos and
+(`https://aireels.co/mcp/gen`) and three skills that teach Claude to use it. Reels from your photos and
 clips from long videos are in the `ai-reels` plugin
 ([ai-reels/ai-reels-marketplace](https://github.com/ai-reels/ai-reels-marketplace)).
 
 ## Install
 
-The plugin brings the connector and both skills: `ai-short` (a whole Short from an idea) and
-`ai-reels-generate` (single images, clips and music).
+The plugin brings the connector and three skills: `ai-short` (a whole Short from an idea), `ugc-ad` (a
+product ad with an AI presenter) and `ai-reels-generate` (single images, clips and music).
 
 **claude.ai and Claude Desktop**
 
@@ -40,7 +42,7 @@ claude plugin install ai-reels-generate@ai-reels-generate-marketplace
 Start a new session, run `/mcp`, pick `ai-reels-generate` and authenticate. A plugin installed in
 Claude Code isn't added to claude.ai; one installed on claude.ai also shows up in Claude Code.
 
-**Check it:** type `/` in a new chat; `ai-short` and `ai-reels-generate` are on the list.
+**Check it:** type `/` in a new chat; `ai-short`, `ugc-ad` and `ai-reels-generate` are on the list.
 
 **Without the plugin**
 

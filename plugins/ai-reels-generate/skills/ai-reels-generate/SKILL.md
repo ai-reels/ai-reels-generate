@@ -1,6 +1,6 @@
 ---
 name: ai-reels-generate
-description: Generate AI images (Nano Banana), AI video clips of 3 to 15 seconds with sound (Gemini Omni, Veo) and background music for a finished reel (Lyria) with the AI Reels Generate connector - text-to-image, image edits from reference photos, text-to-video and image-to-video. Use when the user asks for an AI image, an AI video clip, a product shot, a first frame for a video or AI music under a reel. For a whole Short or Reel made of AI shots from an idea, use the ai-short skill. Not for reels made from the user's own photos or clips cut from a long video (use the ai-reels plugin).
+description: Generate AI images (Nano Banana), AI video clips of 3 to 15 seconds with sound (Gemini Omni, Veo) and background music for a finished reel (Lyria) with the AI Reels Generate connector - text-to-image, image edits from reference photos, text-to-video and image-to-video. Use when the user asks for an AI image, an AI video clip, a product shot, a first frame for a video or AI music under a reel. For a whole Short or Reel made of AI shots from an idea, use the ai-short skill; for a product ad with a person talking to the camera, ugc-ad. Not for reels made from the user's own photos or clips cut from a long video (use the ai-reels plugin).
 ---
 
 # AI Reels Generate
