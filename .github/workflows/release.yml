@@ -1,0 +1,27 @@
+name: Release
+
+# A version tag makes a release with one ZIP per skill, for claude.ai plans without
+# plugins. Run here, so the release's author is the GitHub Actions bot.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/validate-skills.mjs
+      - name: The tag matches the plugin version
+        run: test "$GITHUB_REF_NAME" = "v$(jq -r .version plugins/ai-reels-generate/.claude-plugin/plugin.json)"
+      - run: scripts/build-skill-zips.sh
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" dist/*.zip
+          --title "$GITHUB_REF_NAME"
+          --notes "Skills as ZIP files, for uploading in Claude (Settings → Capabilities → Skills). Connect https://aireels.co/mcp/gen as a custom connector first; guide: https://aireels.co/connect/generate"
