@@ -6,7 +6,7 @@
 - **Whole Shorts from an idea**: the `ai-short` skill plans the hook and the shots, makes the frames
   first, animates the ones you approve and, with the AI Reels connector also on, joins them with
   captions and music.
-- **Product ads with an AI presenter**: the `ugc-ad` skill casts one of ten avatars, keeps the same
+- **Product ads with an AI presenter**: the `ugc-ad` skill casts one of ten ready avatars, keeps the same
   face in every shot and lets it show and talk about your product, from shoes to a local café.
 - Same account, credits and projects as [AI Reels](https://aireels.co): new images can go straight
   into a reel project.

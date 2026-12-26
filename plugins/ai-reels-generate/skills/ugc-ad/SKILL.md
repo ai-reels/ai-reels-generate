@@ -9,7 +9,7 @@ Order of work: brief → avatar → script → price → frames → clips → as
 portrait, the product comes from the user's photo, and nothing is animated before the user approves
 the frames.
 
-Tools: **AI Reels Generate** (`list_models`, `generate_image`, `get_image`, `generate_video`,
+Tools: **AI Reels Generate** (`list_models`, `list_avatars`, `generate_image`, `get_image`, `generate_video`,
 `get_video`, `add_music`, `get_music`) and, to join and caption, **AI Reels** (`create_project`,
 `add_assets`, `list_assets`, `merge_media`, `cut_video`, `add_subtitles`, `get_reel`). Without the
 second one the user gets separate clips; say so before the price.
@@ -41,23 +41,29 @@ Put the product photo in a project (`create_project`, `add_assets`), so frames c
 
 ## 2. Avatar
 
-An avatar the user already has: use its `img_…` id again, don't make a new one. Otherwise suggest two
-from the table that fit the buyer, and make the chosen portrait with Nano Banana Pro (`9:16`).
+Three ways, in this order:
 
-| Avatar | Good for | Description for the prompt |
+1. **The user's own avatar**: use its `img_…` id again, don't make a new one.
+2. **A ready avatar**: `list_avatars` gives the ten below with their portraits. Suggest two that fit
+   the buyer and show the portrait links. `avatar: "zoe"` in `generate_image` draws that very person,
+   so no portrait is made or paid for.
+3. **A new one**: only when the user wants somebody else, or when `list_avatars` isn't there. Make the
+   portrait with Nano Banana Pro (`9:16`) and the prompt below.
+
+| Avatar | Good for | Look |
 |---|---|---|
 | Mia, 27 | cosmetics, skincare | light freckles, shoulder-length wavy auburn hair, minimal makeup, oversized cream knit sweater; bright bathroom with white tiles and a plant |
 | Adam, 35 | gadgets, software, apps | short dark brown hair, neat short beard, thin round glasses, charcoal t-shirt under an open denim shirt; home office with a bookshelf |
-| Clara, 45 | kitchen, food, home | dark blonde hair in a loose bun with a few grey strands, laugh lines, blue linen shirt; lived-in kitchen with jars and herbs |
+| Clara, 45 | kitchen, food, home | brown hair in a loose bun with grey strands, laugh lines, blue linen shirt; lived-in kitchen with jars and herbs |
 | Victor, 60 | travel, services, comfort | short silver hair, trimmed grey stubble, tanned skin with wrinkles, navy polo and light beige jacket; garden terrace |
 | Jay, 26 | sneakers, streetwear, audio | Black man, short fade haircut, clean-shaven, plain grey hoodie, simple silver chain; city street with a brick wall |
-| Hana, 30 | running shoes, sport, drinks | East Asian woman, black hair in a high ponytail, sage green running top zipped to the neck; park path in the morning |
+| Hana, 30 | running shoes, sport, drinks | East Asian woman, black hair in a high ponytail, sage green running top with a short zip; park path in the morning |
 | Sofia, 38 | family, cleaning, everyday items | Latina woman, long dark curly hair, small hoop earrings, mustard cardigan over a white t-shirt; bright living room |
 | Ravi, 32 | coffee, restaurants, local shops | South Asian man, wavy black hair, short moustache and stubble, dark green overshirt over a white t-shirt; small café |
 | Zoe, 29 | fashion, jewellery, bags | Black woman, natural short curly hair, gold stud earrings, terracotta blazer over a black top; bedroom corner with a clothes rail |
 | Tom, 42 | tools, garden, outdoor, boots | short sandy hair, reddish full beard, weathered skin, red and black checked flannel shirt; tidy home workshop |
 
-Portrait prompt:
+Portrait prompt for a new avatar:
 
 > Photorealistic vertical smartphone selfie-style portrait of a fictional [age]-year-old [description].
 > Looks straight into the camera, relaxed, as if about to speak. [Place], soft daylight. Framed from
@@ -65,7 +71,7 @@ Portrait prompt:
 > Looks like a real phone front-camera photo: natural skin
 > texture, slightly imperfect framing, no studio light, no retouching, no text, no logos.
 
-Show it and get a yes. Then keep its `img_…` id: give it to the user with the avatar's name, so the
+Show a new portrait and get a yes. Then keep its `img_…` id: give it to the user with the avatar's name, so the
 same person can come back in the next ad. The same description makes a similar person, not the same one; only
 the portrait as a reference keeps the face.
 
@@ -94,6 +100,7 @@ The weight, colours and returns above are placeholders: use the user's facts.
 | Food, coffee | the first pour, cut or bite | steam, crunch, close-up |
 | Kitchen, cleaning | mess first | the tool halfway through, both halves visible |
 | Sport | already moving | the detail that matters: grip, stretch, bounce |
+| Homes, rentals | the view or the light as the door opens | walking from the living room into the kitchen; real photos of that very home only |
 | Apps, services | "you don't have to do this by hand" | the avatar reacting; a real screenshot added by the user, never an invented screen |
 | Local shops | "found this two streets away" | the place, the hands at work, the counter |
 
@@ -110,8 +117,9 @@ call its own `idempotency_key`, and reuse it only to repeat a call that timed ou
 ## 5. Frames
 
 `generate_image`, Nano Banana Pro, `9:16`, one per shot, with both references in the same call: the
-product with `project_id` and `reference_photos`, the avatar's portrait in `reference_image_ids` (up
-to 3 pictures together; the product comes first). A shot without the avatar needs only the product.
+product with `project_id` and `reference_photos`, the person with `avatar` (a ready one) or the
+portrait in `reference_image_ids` (the user's own). Up to 3 pictures together, the avatar's portrait
+included; it comes last. A shot without the avatar needs only the product.
 In the prompt:
 
 - "The same person as in the last reference: same face, hair and clothes. The product exactly as in the
@@ -155,5 +163,5 @@ Wait for `done` in `get_reel` after each step.
 You can't hear the clips, so work out the times of the lines from a transcript if you have a tool
 for it, or ask the user when each line starts and ends.
 
-Give the MP4 link (valid 7 days), the credits spent, the avatar's `img_…` id, a post caption, and the
+Give the MP4 link (valid 7 days), the credits spent, the avatar's name or `img_…` id, a post caption, and the
 second hook as the next thing to test.

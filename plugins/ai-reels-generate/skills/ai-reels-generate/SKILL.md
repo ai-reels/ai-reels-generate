@@ -5,7 +5,7 @@ description: Generate AI images (Nano Banana), AI video clips of 3 to 15 seconds
 
 # AI Reels Generate
 
-Tools from the `ai-reels-generate` connector: `list_models`, `generate_image`, `get_image`,
+Tools from the `ai-reels-generate` connector: `list_models`, `list_avatars`, `generate_image`, `get_image`,
 `generate_video`, `get_video`, `add_music`, `get_music`, `get_balance`. If they're missing, see *Connect* below.
 
 ## Always show the price first
