@@ -27,8 +27,12 @@ product ad with an AI presenter) and `ai-reels-generate` (single images, clips a
 **claude.ai and Claude Desktop**
 
 1. Open *Customize → Plugins* and click *Add → Add marketplace*.
-2. Enter `ai-reels/ai-reels-generate`.
-3. Install *AI Reels Generate* and sign in with your AI Reels account.
+2. Choose *Add from a repository* and enter `ai-reels/ai-reels-generate`.
+3. In the *Discover* tab, find *AI Reels Generate* and click *Add*.
+4. Sign in with your AI Reels account and click *Allow*.
+
+Skills need *Code execution and file creation* (*Create and edit files* in the newer layout), under
+*Settings → Capabilities*.
 
 On a Team or Enterprise plan, an owner decides whether members can add plugins themselves.
 
