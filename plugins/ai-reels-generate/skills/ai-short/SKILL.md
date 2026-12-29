@@ -53,8 +53,9 @@ result, and don't write a generated person's words as a real testimonial.
 ## 2. Price
 
 Call `list_models` once. Add up: one image per shot, one clip per shot, and for the assembly the
-edits (1 credit each: join, cut, one sound, captions) and music if wanted. Default to Gemini Omni
-Flash; offer Veo 3.1 Fast or Veo 3.1 as an option, with the difference in credits. Use one model for
+edits (1 credit each: join, cut, one sound, captions) and music if wanted. Use Gemini Omni
+Flash without asking which model; Veo 3.1 Fast or Veo 3.1 only when the user asks for Veo, with the
+difference in credits. Use one model for
 all shots of a video, so they look alike.
 
 Show the total with its parts and the balance, and get one OK for all of it. Redone frames or clips

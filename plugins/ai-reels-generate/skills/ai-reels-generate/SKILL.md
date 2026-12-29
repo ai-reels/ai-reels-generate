@@ -40,8 +40,9 @@ Several images or videos: price them all together and ask once.
 
 ## Videos
 
-- Gemini Omni Flash (default, cheapest), Veo 3.1 Fast or Veo 3.1 (the most expensive); every clip has sound, `9:16` (default)
-  or `16:9`, and a `style` from `list_models`.
+- Model: always Gemini Omni Flash (the default, the cheapest), without asking which one. Veo 3.1 Fast
+  or Veo 3.1 (the most expensive) only when the user asks for Veo.
+- Every clip has sound, `9:16` (default) or `16:9`, and a `style` from `list_models`.
 - Length: `seconds`, 3 to 15 with Gemini Omni Flash (default 8), always 8 with Veo. The price follows the
   length (`lengths` in `list_models`). A longer clip is still one shot, so give it enough to happen.
 - Prompt one continuous shot: subject, action, camera movement, setting, light, sound or a short

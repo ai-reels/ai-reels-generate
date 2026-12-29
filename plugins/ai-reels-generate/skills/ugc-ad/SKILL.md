@@ -110,7 +110,8 @@ and one clip more.
 ## 4. Price
 
 `list_models` once. Add up: the portrait (if new), one frame per shot, one clip per shot by its length, the
-edits (1 credit each) and music if wanted. Default to Gemini Omni Flash. Show the total with its
+edits (1 credit each) and music if wanted. Use Gemini Omni Flash without asking
+which model; Veo only when the user asks for it. Show the total with its
 parts and the balance, and get one OK. Redone frames or clips are extra; ask again. Give each paid
 call its own `idempotency_key`, and reuse it only to repeat a call that timed out.
 
